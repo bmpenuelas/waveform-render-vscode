@@ -102,15 +102,20 @@
     "test:webview": "npm run compile-tests && node ./test/webviewRuntime.js",
     "test": "npm run compile-tests && node ./.test-out/test/suite.js && node ./test/webviewRuntime.js",
     "watch": "tsc -w -p ./",
-    "update-scripts": "node -e \"const fs=require('fs'),https=require('https'),path=require('path');const urls=['https://wavedrom.com/wavedrom.min.js','https://wavedrom.com/skins/dark.js','https://wavedrom.com/skins/default.js','https://wavedrom.com/skins/lowkey.js','https://wavedrom.com/skins/narrow.js','https://wavedrom.com/skins/narrower.js','https://wavedrom.com/skins/narrowerer.js','https://wavedrom.com/skins/width.html'];urls.forEach(url=>{const dest=path.join('localScripts',url.replace('https://wavedrom.com/',''));fs.mkdirSync(path.dirname(dest),{recursive:true});https.get(url,res=>{const chunks=[];res.on('data',c=>chunks.push(c));res.on('end',()=>{fs.writeFileSync(dest,Buffer.concat(chunks));console.log('Downloaded',dest)})}).on('error',e=>console.error('Failed',url,e.message))})\"",
-    "publish:marketplace": "vsce package && vsce publish",
-    "publish:openvsx": "bash -c \"read -p 'Enter packaged filename: ' filename && read -sp 'Enter openvsx token: ' token && echo && npx ovsx publish \\\"$filename\\\" -p \\\"$token\\\"\"",
-    "publish": "npm run test && npm version minor --no-git-tag-version && npm run publish:marketplace && npm run publish:openvsx"
+    "update-scripts": "rds vendor update",
+    "vendor:check": "rds vendor check",
+    "package": "rds vscode package",
+    "publish:marketplace": "rds vscode publish --registry marketplace",
+    "publish:openvsx": "rds vscode publish --registry openvsx",
+    "publish": "npm run test && rds vscode publish --bump minor"
   },
   "devDependencies": {
     "@types/node": "^18.11.17",
     "@types/vscode": "^1.65.0",
+    "@vscode/vsce": "4.1.1",
+    "ovsx": "1.4.0",
     "playwright-core": "^1.59.1",
+    "reusable-dev-scripts": "0.13.0",
     "tslint": "^6.1.3",
     "typescript": "^4.9.4"
   }

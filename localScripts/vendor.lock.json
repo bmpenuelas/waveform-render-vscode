@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "files": {
+    "localScripts/skins/dark.js": {
+      "url": "https://wavedrom.com/skins/dark.js",
+      "sha256": "f86d96f3db2bb2c21d43b00792cefab99e6c035299e318745a39c6898dd3253c",
+      "bytes": 43621
+    },
+    "localScripts/skins/default.js": {
+      "url": "https://wavedrom.com/skins/default.js",
+      "sha256": "6d42a35297a5faa2e07e565ddc47dd6e1228af045881291a64a336b3f062d152",
+      "bytes": 43409
+    },
+    "localScripts/skins/lowkey.js": {
+      "url": "https://wavedrom.com/skins/lowkey.js",
+      "sha256": "086bab5b345f8f8c920a6e78d6ee4523bc31c9a96dca33df2af8f8cd49766b2f",
+      "bytes": 43523
+    },
+    "localScripts/skins/narrow.js": {
+      "url": "https://wavedrom.com/skins/narrow.js",
+      "sha256": "4fbef357ace302c1e0418e732e48e754cc14770041514f4b42b44581960f5a5d",
+      "bytes": 42751
+    },
+    "localScripts/skins/narrower.js": {
+      "url": "https://wavedrom.com/skins/narrower.js",
+      "sha256": "457dd3670e023f2da147e452c97ad3cb9192a7801f87a13aed3b8095351abdbf",
+      "bytes": 48168
+    },
+    "localScripts/skins/narrowerer.js": {
+      "url": "https://wavedrom.com/skins/narrowerer.js",
+      "sha256": "2f8b5670935f032e719a55acaa31ad224cd1bd6b415a22f92dce9ddf410d500f",
+      "bytes": 48937
+    },
+    "localScripts/wavedrom.min.js": {
+      "url": "https://wavedrom.com/wavedrom.min.js",
+      "sha256": "878c085ced379d3adee7a9cb7c19efcc77c96eefba596850c68f26c92fd2ea45",
+      "bytes": 55182,
+      "source": "disk"
+    }
+  }
+}
