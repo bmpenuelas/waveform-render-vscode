@@ -33,9 +33,8 @@
     },
     "localScripts/wavedrom.min.js": {
       "url": "https://wavedrom.com/wavedrom.min.js",
-      "sha256": "878c085ced379d3adee7a9cb7c19efcc77c96eefba596850c68f26c92fd2ea45",
-      "bytes": 55182,
-      "source": "disk"
+      "sha256": "4836fc4dde5bf8f43f344c87daafee65dc3ae85beb333e9c95ef9dc96fe8a194",
+      "bytes": 58498
     }
   }
 }
