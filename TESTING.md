@@ -39,7 +39,7 @@ Use this checklist when validating the extension in VS Code.
 From the repo root:
 
 ```bash
-npm run compile
+npm run development:extension:build
 ```
 
 Then open the folder in VS Code and press `F5` to start an Extension Development Host.

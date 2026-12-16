@@ -95,19 +95,19 @@
     ]
   },
   "scripts": {
-    "vscode:prepublish": "tsc -p ./",
-    "compile": "tsc -p ./",
-    "compile-tests": "tsc -p ./ --outDir .test-out",
-    "test:logic": "npm run compile-tests && node ./.test-out/test/suite.js",
-    "test:webview": "npm run compile-tests && node ./test/webviewRuntime.js",
-    "test": "npm run compile-tests && node ./.test-out/test/suite.js && node ./test/webviewRuntime.js",
-    "watch": "tsc -w -p ./",
-    "update-scripts": "rds vendor update",
+    "vscode:prepublish": "npm run development:extension:build",
+    "development:extension:build": "tsc -p ./",
+    "development:extension:build:tests": "tsc -p ./ --outDir .test-out",
+    "development:extension:serve": "tsc -w -p ./",
+    "production:extension:package": "rds vscode package",
+    "production:extension:publish:bump": "npm run test && rds vscode publish --bump minor",
+    "production:extension:publish:marketplace": "rds vscode publish --registry marketplace",
+    "production:extension:publish:openvsx": "rds vscode publish --registry openvsx",
+    "vendor:update": "rds vendor update",
     "vendor:check": "rds vendor check",
-    "package": "rds vscode package",
-    "publish:marketplace": "rds vscode publish --registry marketplace",
-    "publish:openvsx": "rds vscode publish --registry openvsx",
-    "publish": "npm run test && rds vscode publish --bump minor"
+    "test": "npm run development:extension:build:tests && node ./.test-out/test/suite.js && node ./test/webviewRuntime.js",
+    "test:logic": "npm run development:extension:build:tests && node ./.test-out/test/suite.js",
+    "test:webview": "npm run development:extension:build:tests && node ./test/webviewRuntime.js"
   },
   "devDependencies": {
     "@types/node": "^18.11.17",
