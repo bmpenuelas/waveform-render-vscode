@@ -16,6 +16,9 @@ const skins = ["dark", "default", "lowkey", "narrow", "narrower", "narrowerer"];
 export default defineConfig({
   version: 1,
   vscode: { output: ".vsix/{name}-{version}.vsix" },
+  // `production:extension:publish:bump`: bump the minor version, package one VSIX and send that file to both registries.
+  // After a failure that reached no registry, run it again (same version). After a partial one, add `-- --resume`.
+  release: { targets: { extension: { kind: "vscode", bump: "minor" } } },
   vendor: {
     lockFile: "localScripts/vendor.lock.json",
     files: [
