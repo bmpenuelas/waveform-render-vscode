@@ -1,0 +1,86 @@
+name: Update WaveDrom
+
+on:
+  schedule:
+    - cron: '23 6 * * *'
+    - cron: '41 5 1 * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update-wavedrom
+  cancel-in-progress: false
+
+jobs:
+  # Best effort: refresh the schedule monthly without generating empty commits.
+  keepalive:
+    if: github.event.schedule == '41 5 1 * *'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Renew this workflow's schedule
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update-wavedrom.yml/enable"
+
+  cadence:
+    if: github.event.schedule != '41 5 1 * *'
+    runs-on: ubuntu-latest
+    outputs:
+      due: ${{ steps.check.outputs.due }}
+    steps:
+      # Cron's */3 day-of-month resets each month. Count UTC days instead.
+      - id: check
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || (( $(date -u +%s) / 86400 % 3 == 0 )); then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  update:
+    needs: cadence
+    if: needs.cadence.outputs.due == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Preserve the exact bytes of pinned scripts
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run vendor:check
+      - run: npm run vendor:update
+      - run: npm run vendor:check
+      - name: Detect upstream changes
+        id: diff
+        shell: bash
+        run: |
+          if ! git diff --quiet -- localScripts; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.diff.outputs.changed == 'true'
+        run: npm test
+      - name: Open or refresh the WaveDrom pull request
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          branch: automation/update-wavedrom
+          commit-message: Refresh vendored WaveDrom scripts and checksums
+          title: Update bundled WaveDrom scripts
+          body: |
+            Refreshed the configured JavaScript files from https://wavedrom.com/ with `npm run vendor:update`.
+            The lock check and extension tests passed. Review the upstream JavaScript and checksums before merging.
+          add-paths: |
+            localScripts/wavedrom.min.js
+            localScripts/skins/*.js
+            localScripts/vendor.lock.json

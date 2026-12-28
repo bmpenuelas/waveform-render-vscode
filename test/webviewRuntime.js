@@ -204,6 +204,27 @@ async function getRuntimeState(page) {
   return page.evaluate(() => window.__waveTest);
 }
 
+test("renders a clock with the bundled WaveDrom engine and skins", async (browser) => {
+  const page = await browser.newPage();
+  try {
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    const html = createWaveformWebviewHtml({
+      extensionPath: process.cwd(),
+      title: "WaveDrom smoke test",
+      uriFactory: { file: (filePath) => filePath },
+      toWebviewUri: (filePath) =>
+        "data:text/javascript;base64," + fs.readFileSync(filePath, "base64"),
+      waveformJson: "{ signal: [{ name: 'clk', wave: 'p...' }] }",
+    });
+    await page.setContent(html);
+    assert.deepStrictEqual(errors, []);
+    await page.locator("svg").getByText("clk", { exact: true }).waitFor({ timeout: 5000 });
+  } finally {
+    await page.close();
+  }
+});
+
 test("loads the webview runtime and renders the stubbed svg", async (browser) => {
   const page = await createRuntimePage(browser);
   try {
@@ -308,11 +329,15 @@ test("copy button surfaces clipboard failures", async (browser) => {
 async function runTests() {
   const edgeExecutable = findEdgeExecutable();
   if (!edgeExecutable) {
+    if (process.env.GITHUB_ACTIONS) {
+      throw new Error("Edge is required for CI webview tests");
+    }
     console.log("SKIP webview runtime tests: Edge executable not found");
     return;
   }
 
   const browser = await chromium.launch({
+    chromiumSandbox: true,
     executablePath: edgeExecutable,
     headless: true,
   });
