@@ -11,7 +11,7 @@
     "WaveJSON"
   ],
   "icon": "media/icon.png",
-  "version": "0.33.0",
+  "version": "0.34.0",
   "publisher": "bmpenuelas",
   "engines": {
     "vscode": "^1.65.0"
